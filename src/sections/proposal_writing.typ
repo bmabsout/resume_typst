@@ -14,7 +14,7 @@
         m:[PIs: \[Benjamin Lubin#diamond()Marco Caccamo#diamond()Sandro Pinto#diamond()Renato Mancuso\]],
         r: [2024]
       ),
-      [#emphasis[Selected proposal] and #emphasis[Best Presentation Award] winner at the GenZero Workshop. I contributed to the development of the proposal and led the successful prototype demonstration, coordinating efforts between PhD. students at Boston University, Technical University of Munich, and University of Minho. The project proposes a framework that separates data ownership, processing, and usage concerns, demonstrated through ML workloads. We advanced to the final phase following the competitive selection process.]
+      [#emphasis[Selected proposal] and #emphasis[Best Presentation Award] winner at the GenZero Workshop. I contributed to the development of the proposal and led the successful prototype demonstration, coordinating efforts between Ph.D. students at Boston University, Technical University of Munich, and University of Minho. The project proposes a framework that separates data ownership, processing, and usage concerns, demonstrated through ML workloads. We advanced to the final phase following the competitive selection process.]
     ),
     entry(
       entry-heading(l:[BU Technology Development Ignition Award], m: [PI: \[Renato Mancuso\]], r: [2024]),
@@ -34,7 +34,7 @@
         m: [PIs: \[Renato Mancuso#diamond()Marco Caccamo\]],
         r: [2023]
       ),
-      [NSF-medium Research proposal on eco-friendly UAV design for agriculture through solar power and energy-efficient computing. We propose a novel architecture that enables sustainable long-endurance missions by designing neural networks that maximize power-efficent control and  formal safety bounds.]
+      [NSF-medium Research proposal on eco-friendly UAV design for agriculture through solar power and energy-efficient computing. We propose a novel architecture that enables sustainable long-endurance missions by designing neural networks that maximize power-efficient control and  formal safety bounds.]
     ),
     entry(
       entry-heading(

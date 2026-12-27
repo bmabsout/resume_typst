@@ -6,7 +6,7 @@
         m:[Eka Robotics],
         r:[2025 -- present]
       ),
-      [Working on reinforcement learning for dexterous manipulation tasks: applying research ideas to real robotic arms, developing simulation infrastructure, and bridging the sim-to-real gap for deployment. Contributed heavily to one the main demos central to the company's massively successful Series A round #links(labeled("website", link("https://ekarobotics.com")[ekarobotics.com]), labeled("wired article", link("https://www.wired.com/story/when-robots-have-their-chatgpt-moment-remember-these-pincers/")[wired.com/...]))]
+      [Working on reinforcement learning for dexterous manipulation tasks: applying research ideas to real robotic arms, developing simulation infrastructure, and bridging the sim-to-real gap for deployment. Contributed heavily to one of the main demos central to the company's massively successful Series A round #links(labeled("website", link("https://ekarobotics.com")[ekarobotics.com]), labeled("wired article", link("https://www.wired.com/story/when-robots-have-their-chatgpt-moment-remember-these-pincers/")[wired.com/...]))]
     ),
     entry(
       entry-heading(
@@ -46,7 +46,7 @@
         m:[CCC],
         r:[2015 -- 2017]
       ),
-      [Core team member of C3D, a leading 3D construction project control application designed for energy projects. I performed optimizations that improved performance by 2000%, refactored main architectural components of the huge codebase increasing maintainabilility and type-safety, and implemented bug fixes in Java. I also contributed to #link("https://github.com/sshahine/JFoenix")[JFoenix] #links(labeled("website", link("http://www.cctintl.com/solutions/c3d-project-control.html")[cctintl.com/solutions/c3d-project-control.html]))]
+      [Core team member of C3D, a leading 3D construction project control application designed for energy projects. I performed optimizations that improved performance by 2000%, refactored main architectural components of the huge codebase increasing maintainability and type-safety, and implemented bug fixes in Java. I also contributed to #link("https://github.com/sshahine/JFoenix")[JFoenix] #links(labeled("website", link("http://www.cctintl.com/solutions/c3d-project-control.html")[cctintl.com/solutions/c3d-project-control.html]))]
     )
   )
 )
