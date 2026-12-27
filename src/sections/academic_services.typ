@@ -1,6 +1,6 @@
 #let academic_services((section, subsection, entry, entry-heading, entries, review-venue-entry, joined)) = section("Academic services",
   (
-    subsection((
+    reviewing: subsection((
       title: [Peer Review Venues],
       body: joined((
         review-venue-entry("ICLR", (
@@ -105,7 +105,7 @@
         )),
       ))
     )),
-    subsection((
+    teaching: subsection((
       title: [Teaching Experience],
       body: entries((
         entry(

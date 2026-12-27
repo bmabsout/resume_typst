@@ -1,6 +1,6 @@
 #let honors((section, entry, entry-heading)) = section("Honors",
   (
-    entry(
+    genzero: entry(
       entry-heading(
         l:[*Best Demonstration Award*],
         m:[GenZero Workshop - UAE],
@@ -8,7 +8,7 @@
       ),
       [Awarded for outstanding presentation and demonstration of novel computation frameworks for data ownership and processing.]
     ),
-    entry(
+    f1tenth: entry(
       entry-heading(
         l:[*Second Place*],
         m:[F1Tenth Autonomous Racing Competition - Boston University],
@@ -16,7 +16,7 @@
       ),
       [Led the team to a second place finish, developing innovative approaches to autonomous racing including obstacle avoidance and Gaussian-based control methods.]
     ),
-    entry(
+    lcpc: entry(
       entry-heading(
         l:[*Fourth Place*],
         m:[ACM LCPC],
@@ -24,7 +24,7 @@
       ),
       [Achieved fourth place in the ACM Languages and Compilers for Parallel Computing competition.]
     ),
-    entry(
+    aub-fair: entry(
       entry-heading(
         l:[*First Place*],
         m:[AUB Science, Mathematics and Technology Fair],
@@ -32,7 +32,7 @@
       ),
       [Won first place in the Annual Science, Mathematics and Technology fair.]
     ),
-    entry(
+    mun: entry(
       entry-heading(
         l:[*Model United Nations*],
         m:[MUN],

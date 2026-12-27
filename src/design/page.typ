@@ -53,9 +53,9 @@
   // A heading is one deeper than the heading of what holds it.
   let deeper(level, body) = { set heading(offset: level); body }
 
-  let section(title, children) = html.section(class: "card", id: lower(title).replace(" ", "-"), {
+  let section(title, entries, note: none) = html.section(class: "card", id: lower(title).replace(" ", "-"), {
     heading(title)
-    deeper(1, children.join())
+    deeper(1, entries.values().join() + note)
   })
   let sections(..sections) = sections.pos().join()
   let subsection((title, body)) = html.section({ heading(title); deeper(2, body) })

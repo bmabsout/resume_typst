@@ -2,7 +2,7 @@
 
 #let press_releases((section, subsections-list, entry, entry-heading, heading-rows, cited, diamond)) = section("Media",
   (
-    subsections-list(
+    presentations: subsections-list(
       "Presentations",
       (
         entry(
@@ -123,7 +123,7 @@
         ),
       )
     ),
-    subsections-list(
+    news: subsections-list(
       "News Articles",
       (heading-rows((
         (l: [Haskell Weekly], m: [_#link("https://haskellweekly.news/issue/82.html")["Issue 82"]_], r: [2017]),

@@ -1,6 +1,6 @@
 #let personal_info((section, entry, entry-heading, diamond)) = section("Personal information",
   (
-    entry(
+    nationalities: entry(
       entry-heading(
         l:[*Nationalities*],
         m:[],
@@ -8,7 +8,7 @@
       ),
       [Lebanese#diamond()Portuguese]
     ),
-    entry(
+    languages: entry(
       entry-heading(
         l:[*Languages*],
         m:[],

@@ -117,10 +117,10 @@
     block(inset: inset, breakable: true, content)
   }
 
-  /// A section: the UPPERCASE title over the children, between capsule
-  /// rules, as a `span`. The title stays with the first child, and each
-  /// child may break between its own items. Where the rules fall is the
-  /// style's `rules`:
+  /// A section: the UPPERCASE title over the entries, a dictionary by name,
+  /// between capsule rules, as a `span`. The title stays with the first
+  /// entry, and each entry may break between its own items. A `note` is kept
+  /// with the last. Where the rules fall is the style's `rules`:
   ///
   /// - `"ends"`: a rule where the section really starts and ends. A page
   ///   break inside the section draws none, and two sections on one page
@@ -128,7 +128,9 @@
   /// - `"pages"`: the rules are the section's top and bottom edges on every
   ///   page, so a page always starts and ends on a rule, and sections set
   ///   edge to edge share one.
-  let section(title, children) = {
+  let section(title, entries, note: none) = {
+    let children = entries.values()
+    children.last() += note
     let body = {
       block(inset: style.insets.section)[#children.first()]
       for child in children.slice(1) {

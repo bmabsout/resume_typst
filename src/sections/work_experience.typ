@@ -1,6 +1,6 @@
 #let work_experience((section, entry, entry-heading, links, labeled)) = section("Work experience",
   (
-    entry(
+    eka: entry(
       entry-heading(
         l:[*Research Engineer*],
         m:[Eka Robotics],
@@ -8,7 +8,7 @@
       ),
       [Working on reinforcement learning for dexterous manipulation tasks: applying research ideas to real robotic arms, developing simulation infrastructure, and bridging the sim-to-real gap for deployment. Contributed heavily to one of the main demos central to the company's massively successful Series A round #links(labeled("website", link("https://ekarobotics.com")[ekarobotics.com]), labeled("wired article", link("https://www.wired.com/story/when-robots-have-their-chatgpt-moment-remember-these-pincers/")[wired.com/...]))]
     ),
-    entry(
+    neobotics: entry(
       entry-heading(
         l:[*Cofounder/CSO*],
         m:[Neobotics Foundation Inc.],
@@ -16,7 +16,7 @@
       ),
       [Leading the development of an open-source platform democratizing autonomous systems education through affordable racing kits and comprehensive learning materials. Building a community-driven ecosystem that makes robotics education more accessible while advancing the field of autonomous racing #links(labeled("website", link("https://neobotics.org")[neobotics.org]))]
     ),
-    entry(
+    scanman: entry(
       entry-heading(
         l:[*Founder*],
         m:[Scanman],
@@ -24,7 +24,7 @@
       ),
       [Developed a full-stack inventory management system combining React Native barcode scanning and real-time web dashboard for inventory tracking. System acquired by Meathouse for supply chain management.]
     ),
-    entry(
+    zahera: entry(
       entry-heading(
         l:[*Cofounder/CTO*],
         m:[Zahera],
@@ -32,7 +32,7 @@
       ),
       [Led development of an app-based photo printing service reaching over 15,000 installations. Managed product design, technology stack, and 3 developers #links(labeled("instagram", link("https://www.instagram.com/zahera_me_/")[\@zahera_me]))]
     ),
-    entry(
+    aub: entry(
       entry-heading(
         l:[*Researcher*],
         m:[American University of Beirut],
@@ -40,7 +40,7 @@
       ),
       [Developed _neural-swarm_, a collection of experimental optimization algorithms for learning decentralized swarm control systems using neural networks, implemented in Haskell #links(labeled("github", link("https://github.com/bmabsout/neural-swarm")[neural-swarm]))]
     ),
-    entry(
+    ccc: entry(
       entry-heading(
         l:[*Software Developer*],
         m:[CCC],
