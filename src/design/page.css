@@ -1,0 +1,108 @@
+/* How the page kit's elements look. Colors are variables that page.typ writes
+   from the ramps. */
+:root {
+  --serif: "Source Serif 4", Georgia, serif;
+  --display: "Crimson Pro", var(--serif);
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --inset: 0.75rem;
+  /* The capsule rule's shape: 8px long, 4px thick, 4px apart. Its color is --rule. */
+  --capsule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='4'%3E%3Crect x='2' width='8' height='4' rx='2'/%3E%3C/svg%3E");
+}
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 3rem;
+  font: 16px/1.7 var(--serif); text-rendering: optimizeLegibility;
+  color: var(--ink); background: var(--ground);
+}
+canvas { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.card {
+  margin-bottom: 1.5rem; padding: 1.25rem 1.5rem 1.4rem;
+  background: var(--card); -webkit-backdrop-filter: blur(0.6rem); backdrop-filter: blur(0.6rem);
+  border: 2px solid var(--line); border-radius: 0.5rem;
+}
+.columns { display: grid; gap: 0 1.5rem; }
+
+/* The capsule rule, under a card's title and over the contacts. */
+.card > h2::after, .card > nav::before, hr {
+  content: ""; display: block; height: 4px; margin: 0 -2px; border: 0; background: var(--rule);
+  -webkit-mask: var(--capsule) round; mask: var(--capsule) round;
+}
+.card > h2 {
+  margin-bottom: 1rem;
+  font: 600 0.85rem/1.4 var(--sans); letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--primary);
+}
+.card > h2::after { margin-top: 0.45rem; }
+
+/* The masthead */
+header.card { padding: 1.75rem 1.75rem 1.25rem; }
+.who { display: flex; align-items: center; gap: 1.25rem; }
+.who img { width: 5rem; height: 5rem; flex: none; object-fit: cover; border: 2px solid var(--line); border-radius: 50%; }
+h1 { font: 600 2.4rem/1.1 var(--display); }
+.tagline { margin-top: 0.35rem; font-size: 0.95rem; font-style: italic; color: var(--note); }
+nav { margin-top: 1.1rem; font-size: 0.9rem; }
+.card > nav::before { margin-bottom: 0.75rem; }
+
+/* Marks between names. The comma is text, so a diamond never starts a line. */
+.diamond { position: relative; padding: 0 0.3em 0 0.55em; color: transparent; }
+.diamond::before {
+  content: ""; position: absolute; left: calc(50% - 0.15em); bottom: 0.4em; width: 0.45em; height: 0.45em; transform: rotate(45deg);
+  background: var(--fill); border: 0.1em solid var(--line); border-radius: 0.15em;
+}
+.bar {
+  display: inline-block; width: 0.15em; height: 1em; margin: 0 0.35em; vertical-align: -0.15em;
+  background: var(--line); border-radius: 0.1em;
+}
+
+/* Entries: what and when share a line, the rest hangs under them. */
+article + article, article + section, section > section + section { margin-top: 1.25rem; }
+article > header { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 0.75rem; }
+h3, h4 { font-size: 1rem; font-weight: 700; }
+.when {
+  grid-area: 1 / 2; white-space: nowrap; color: var(--note); font-size: 0.9rem; letter-spacing: 0.02em;
+  font-variant: small-caps oldstyle-nums; text-transform: lowercase;
+}
+.where { grid-column: 1 / -1; font-style: italic; }
+.where, .said, .under { padding-left: var(--inset); }
+.links { margin-top: 0.3rem; font-size: 0.85rem; }
+.links > span { display: inline-block; }
+.links b, .links strong { font-weight: 600; }
+.prose strong, .prose em { font-weight: 400; font-style: italic; color: var(--primary); }
+
+/* Subsections */
+section > section { margin-top: 1rem; }
+section > section > h3 { margin-bottom: 0.5rem; font: 600 0.95rem/1.4 var(--sans); color: var(--secondary); }
+
+/* Publications */
+.publication :is(h3, h4) { font-weight: 400; font-style: italic; }
+.by strong { color: var(--primary); }
+.number { color: var(--note); }
+.remark { margin-top: 0.75rem; font-size: 0.8rem; color: var(--note); }
+
+/* Labels and their items */
+dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem 1rem; }
+dt {
+  padding-top: 0.3rem; text-align: right; color: var(--note);
+  font: 600 0.72rem/1.7 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+}
+dd { font-size: 0.95rem; }
+
+a { color: var(--primary); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+
+@media (min-width: 900px) { .columns { grid-template-columns: 55% 1fr; } }
+@media (max-width: 600px) {
+  section.card { padding: 1.25rem; }
+  .who { flex-direction: column; text-align: center; }
+  h1 { font-size: 2rem; }
+  nav { text-align: center; }
+  .when { grid-area: 2 / 1; }
+  .publication > header { display: block; }
+  .publication > header > div { display: inline; }
+  .publication .when { margin-left: 0.4em; }
+  dl { display: block; }
+  dt { padding-top: 0; text-align: left; }
+  dd + dt { margin-top: 0.75rem; }
+}
