@@ -1,39 +1,25 @@
-#import "src/lib_cv.typ": *
-#import "src/design/cv.typ": cv-page
+// The CV on paper: every section, read by the paper's kit.
+#import "src/design/cv.typ": cv-style, cv-kit, cv-page
+#import "src/person.typ": name, contacts
+#import "src/sections.typ": *
 
-// Import all sections
-#import "src/sections/education.typ": education
-#import "src/sections/research_interests.typ": research_interests
-#import "src/sections/publications.typ": publications_section
-#import "src/sections/ongoing_research.typ": ongoing_research
-#import "src/sections/work_experience.typ": work_experience
-#import "src/sections/selected_projects.typ": selected_projects
-#import "src/sections/mentorship.typ": mentorship
-#import "src/sections/academic_services.typ": academic_services
-#import "src/sections/press_releases.typ": press_releases
-#import "src/sections/technical_skills.typ": technical_skills_section
-#import "src/sections/personal_info.typ": personal_info
-#import "src/sections/proposal_writing.typ": proposal_writing
-#import "src/sections/honors.typ": honors
+#let style = cv-style(owner: "Mabsout")
+#let kit = cv-kit(style)
 
-#show: cv-page.with(style: style, title: "Bassel El Mabsout - Curriculum Vitae")
+#show: cv-page.with(style: style, title: name + " - Curriculum Vitae")
 
-// Header
 #v(-2em)
-#cv_header(
-  "Bassel El Mabsout",
-  cv_contact_box((
-    (icon: "phone", text: "+1 (857) 939-8769"),
-    (icon: "location", text: "Boston, MA, USA"),
-    (icon: "email", text: link("mailto:bmabsout@bu.edu")),
-    (icon: "globe", text: link("https://bmabsout.com")[bmabsout.com]),
-    (icon: "github", text: link("https://github.com/bmabsout")[github.com/bmabsout]),
-    (icon: "scholar", text: link("https://scholar.google.com/citations?user=Rxv9W98AAAAJ")[Google Scholar (Rxv9W98)])
-  ))
-)
+#(kit.header)(name, (kit.contact-box)((
+  (icon: "phone", text: "+1 (857) 939-8769"),
+  (icon: "location", text: contacts.location),
+  (icon: "email", text: contacts.university-email),
+  (icon: "globe", text: contacts.website),
+  (icon: "github", text: contacts.github),
+  (icon: "scholar", text: contacts.scholar),
+)))
 #v(1em)
-// Main content
-#cv_sections(
+
+#(kit.sections)(..(
   education,
   research_interests,
   publications_section,
@@ -46,5 +32,5 @@
   academic_services,
   honors,
   technical_skills_section,
-  personal_info
-) 
+  personal_info,
+).map(section => section(kit)))

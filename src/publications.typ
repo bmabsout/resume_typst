@@ -1,7 +1,3 @@
-#import "lib_cv.typ": *
-
-#set cite(style: "alphanumeric")
-
 #let publications = (
   quadrotor: (
     authors: "Mabsout B.* and Mysore S.* and Saenko K. and Mancuso R.",

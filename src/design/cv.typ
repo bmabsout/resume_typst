@@ -49,6 +49,7 @@
     shade-fg: contact,
     shade-line: shade-line,
     rule: rule,
+    quiet: ramp.sample(stops.soft),
   ),
   rules: rules,
   fonts: (body: body, sans: sans, icons: icons),
@@ -200,11 +201,34 @@
 
   let entries(entries) = flow(style.spacing.element, entries)
 
+  /// A venue, and the papers reviewed for it, which a reader is not shown.
   let review-venue-entry(name, papers) = {
     name
     metadata(papers)
   }
-  let review-venues(venues) = venues.join([#diamond()])
+
+  /// Items joined by diamonds. `spread` fills the line with them.
+  let joined(items) = items.join([#diamond()])
+  let spread(items) = [#items.join([#h(1fr)#diamond()#h(1fr)])]
+
+  /// Running text.
+  let prose(body) = par(leading: style.spacing.paragraph, body)
+
+  /// A line that hangs under the line before it.
+  let under(body) = [\ #h(style.insets.inner.left)#body]
+
+  /// A quiet line under the last item of a list, saying what `mark` meant in it.
+  let remark(mark, body) = {
+    v(0.5em)
+    text(size: 8pt, fill: style.colors.quiet)[#text(size: 12pt, mark) #body]
+    v(-0.5em)
+  }
+
+  /// A letter of mathematics in a line of text, set larger to match it.
+  let symbol(letter) = text(size: 14pt, letter)
+
+  /// A publication of this document, by its reference, as what an entry is about.
+  let cited(ref) = text(fill: style.colors.primary)[#quote(ref)]
 
   /// Authors joined by diamonds, the owner in bold. `names` is an array,
   /// or a string joined by " and ". `owner` is matched exactly when given
@@ -307,76 +331,52 @@
     ]
   }
 
-  /// An entry heading that wraps cleanly: the date keeps its own column and
-  /// wrapped lines get the entries' leading and a hanging indent.
-  let wrapping-heading(l: none, m: none, r: none) = {
-    set par(leading: style.spacing.paragraph, hanging-indent: 1em)
-    grid(
-      columns: (1fr, auto),
-      column-gutter: 1.5em,
-      par[#text(weight: style.entry.heading.weight, l)#if m != none [#h(0.5em)#emph(m)]],
-      smallcaps(lower(r)),
-    )
-  }
-
-  /// A one-line entry for lists such as awards or courses, with an optional
-  /// indented note.
-  let row(l, m: none, r: none, body: []) = entry(wrapping-heading(l: l, m: m, r: r), body)
-
-  /// A titled list of rows, closer together than full entries.
-  let row-list(title, rows) = titled-list(text(..style.subsection, title), rows, style.insets.inner, style.spacing.paragraph)
+  /// Headings with nothing under them, set in columns.
+  let heading-rows(rows) = grid(
+    columns: (auto, 1fr, auto),
+    gutter: 1em,
+    row-gutter: 0.5em,
+    ..rows.map(((l, m, r)) => ([*#l*], align(left, m), smallcaps(r))).flatten()
+  )
 
   /// A subsection of label and items rows, items joined by diamonds.
   let labeled-rows(title, pairs) = subsection((
     title: title,
-    body: {
-      set par(leading: style.spacing.paragraph)
-      grid(
-        columns: (auto, 1fr),
-        column-gutter: 1em,
-        row-gutter: 0.8em,
-        ..pairs.map(((name, items)) => (text(weight: "bold", smallcaps(name)), items.join([#diamond()]))).flatten()
-      )
-    },
+    body: grid(
+      columns: (auto, 1fr),
+      gutter: 1em,
+      row-gutter: 0.5em,
+      ..pairs.map(((name, items)) => (text(weight: "bold", smallcaps(name)), joined(items))).flatten()
+    ),
   ))
 
-  /// A talk: the title and date on the first line, then the venue and any
-  /// co-authors.
-  let talk(title, venue, date, with: none) = entry(
-    wrapping-heading(l: emph(title), r: date),
-    [#venue#if with != none [#diamond()#authors(with)]],
-  )
-
+  // The operations that a section is written against. `page-kit` has the same ones.
   (
-    style: style,
-    diamond: diamond,
-    rule: rule,
-    labeled: labeled,
-    emphasis: emphasis,
-    links: links,
-    titled-list: titled-list,
-    titled-block: titled-block,
-    flow: flow,
+    header: header,
+    contact-box: contact-box,
     sections: sections,
+    section: section,
     subsection: subsection,
     subsections-list: subsections-list,
-    entry-heading: entry-heading,
     entry: entry,
+    entry-heading: entry-heading,
     entries: entries,
-    review-venue-entry: review-venue-entry,
-    review-venues: review-venues,
-    authors: authors,
-    publication-entry: publication-entry,
-    icon: icon,
-    contact-column: contact-column,
-    contact-box: contact-box,
-    header: header,
-    section: section,
-    wrapping-heading: wrapping-heading,
-    row: row,
-    row-list: row-list,
+    heading-rows: heading-rows,
     labeled-rows: labeled-rows,
-    talk: talk,
+    publication-entry: publication-entry,
+    review-venue-entry: review-venue-entry,
+    prose: prose,
+    under: under,
+    remark: remark,
+    links: links,
+    labeled: labeled,
+    emphasis: emphasis,
+    symbol: symbol,
+    cited: cited,
+    joined: joined,
+    spread: spread,
+    diamond: diamond,
+    rule: rule,
   )
 }
 
