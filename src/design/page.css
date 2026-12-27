@@ -107,3 +107,6 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border
   dt { padding-top: 0; text-align: left; }
   dd + dt { margin-top: 0.75rem; }
 }
+
+/* On paper the page has no birds. */
+@media print { canvas { display: none; } }
