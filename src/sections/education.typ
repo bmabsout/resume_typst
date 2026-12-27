@@ -8,7 +8,7 @@
       ),
       [Advisor: Renato Mancuso \
       Dissertation: _Minimizing the Intent-to-Reality Gap in Robot Learning: A Fulfillment-Centric Perspective_ #full-or-short(under[_Committee: \[Renato Mancuso#diamond()Kate Saenko#diamond()Sabrina Neuman#diamond()Bingzhuo Zhong\]_], [])
-      #links(labeled("dissertation", link("https://github.com/bmabsout/Thesis/blob/main/thesis.pdf")[github.com/bmabsout/Thesis]), labeled("ProQuest", link("https://proquest.com/docview/3368660213")[32164868]), labeled("qualifiers survey paper", link("https://arxiv.org/abs/2501.01432")[2501.01432]))]
+      #links(labeled("dissertation", link("https://github.com/bmabsout/Thesis/blob/main/thesis.pdf")[github.com/bmabsout/Thesis]), labeled("ProQuest", link("https://proquest.com/docview/3368660213")[32164868]), labeled("qualifiers survey", link("https://arxiv.org/abs/2501.01432")[2501.01432]))]
     ),
     ms: entry(
       entry-heading(

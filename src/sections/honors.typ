@@ -31,8 +31,8 @@
         r:[2014]
       ),
       full-or-short(
-        [Achieved fourth place in the ACM Languages and Compilers for Parallel Computing competition.],
-        [Languages and Compilers for Parallel Computing],
+        [Achieved fourth place in the ACM Lebanese Collegiate Programming Contest.],
+        [Lebanese Collegiate Programming Contest],
       )
     ),
     aub-fair: entry(
