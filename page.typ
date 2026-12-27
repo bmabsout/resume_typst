@@ -1,10 +1,11 @@
-// The web page: the CV's sections, read by the page's kit.
+// The web page: the CV's sections in their short text, read by the page's kit.
 #import "src/design/page.typ": page-style, page-kit, web-page, columns
 #import "src/person.typ": name, email, topics, contacts, mail, named
+#import "src/readings.typ": brief, only
 #import "src/sections.typ": *
 
 #let style = page-style(owner: "Mabsout")
-#let kit = page-kit(style)
+#let kit = brief(page-kit(style))
 #let run(..sections) = (kit.sections)(..sections.pos().map(section => section(kit)))
 
 #show: web-page.with(
@@ -31,8 +32,20 @@
   tagline: [Ph.D. #html.span(class: "bar") #(kit.joined)(topics.page)],
 )
 
-#run(research_interests)
+#run(only(research_interests, "statement"))
 #columns(
-  run(publications_section, proposal_writing, ongoing_research, selected_projects, press_releases, honors),
-  run(education, work_experience, mentorship, technical_skills_section, academic_services, personal_info),
+  run(
+    publications_section,
+    proposal_writing,
+    ongoing_research,
+    only(selected_projects, "survey", "stochastic", "honda", "seizure", "blog"),
+  ),
+  run(
+    education,
+    work_experience,
+    only(mentorship, "f1tenth", "unilcd", "rise", "spark"),
+    technical_skills_section,
+    only(honors, "genzero", "f1tenth", "lcpc"),
+    academic_services,
+  ),
 )
