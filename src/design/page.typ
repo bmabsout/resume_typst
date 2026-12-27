@@ -23,9 +23,9 @@
       fill: p.mark-fill,
       rule: p.rule,
       line: p.mark-line,
-      bird-1: shade(ramp, 66%, chroma: 50%).transparentize(50%),
-      bird-2: shade(ramp, 72%, chroma: 80%).transparentize(50%),
-      bird-3: shade(ramps.rust, 74%, chroma: 35%).transparentize(50%),
+      bird-1: shade(ramp, 66%, chroma: 50%).transparentize(40%),
+      bird-2: shade(ramp, 72%, chroma: 80%).transparentize(40%),
+      bird-3: shade(ramps.rust, 74%, chroma: 35%).transparentize(40%),
     ),
   )
 }
