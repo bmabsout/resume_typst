@@ -7,9 +7,11 @@
     typix.url = "github:loqusion/typix";
     typst-design.url = "github:bmabsout/typst-design";
     typst-design.inputs.nixpkgs.follows = "nixpkgs";
+    # The revision that birds/Cargo.toml names.
+    prosopon.url = "github:fulfilium/prosopon/43446eb0412451343ac1ce8dbcaf3b823b790321";
   };
 
-  outputs = { self, nixpkgs, flake-utils, typix, typst-design }:
+  outputs = { self, nixpkgs, flake-utils, typix, typst-design, prosopon }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs {
@@ -72,6 +74,13 @@
         '';
       in
       {
+        # The laws of the flock, with the compiler that builds it.
+        checks.birds = prosopon.inputs.nixpkgs.legacyPackages.${system}.rustPlatform.buildRustPackage {
+          name = "birds";
+          src = ./birds;
+          cargoLock = { lockFile = ./birds/Cargo.lock; allowBuiltinFetchGit = true; };
+        };
+
         packages.page = pkgs.lib.makeOverridable page { };
         packages.resume = typixLib.buildTypstProject {
           name = "resume";
