@@ -1,8 +1,10 @@
+#import "../person.typ": genzero-award
+
 #let honors((section, entry, entry-heading)) = section("Honors",
   (
     genzero: entry(
       entry-heading(
-        l:[*Best Demonstration Award*],
+        l:strong(genzero-award.honors),
         m:[GenZero Workshop - UAE],
         r:[2024]
       ),

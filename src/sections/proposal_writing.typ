@@ -1,3 +1,5 @@
+#import "../person.typ": genzero-award
+
 #let proposal_writing((section, entry, entry-heading, emphasis, diamond)) = section("Proposal writing",
   (
     neoracer: entry(
@@ -14,7 +16,7 @@
         m:[PIs: \[Benjamin Lubin#diamond()Marco Caccamo#diamond()Sandro Pinto#diamond()Renato Mancuso\]],
         r: [2024]
       ),
-      [#emphasis[Selected proposal] and #emphasis[Best Presentation Award] winner at the GenZero Workshop. I contributed to the development of the proposal and led the successful prototype demonstration, coordinating efforts between Ph.D. students at Boston University, Technical University of Munich, and University of Minho. The project proposes a framework that separates data ownership, processing, and usage concerns, demonstrated through ML workloads. We advanced to the final phase following the competitive selection process.]
+      [#emphasis[Selected proposal] and #emphasis(genzero-award.proposals) winner at the GenZero Workshop. I contributed to the development of the proposal and led the successful prototype demonstration, coordinating efforts between Ph.D. students at Boston University, Technical University of Munich, and University of Minho. The project proposes a framework that separates data ownership, processing, and usage concerns, demonstrated through ML workloads. We advanced to the final phase following the competitive selection process.]
     ),
     ignition: entry(
       entry-heading(l:[BU Technology Development Ignition Award], m: [PI: \[Renato Mancuso\]], r: [2024]),

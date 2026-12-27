@@ -35,7 +35,7 @@ echo "5. No color is written by hand in the page's files."
 if grep -nE '#[0-9a-fA-F]{3,8}\b|(rgb|hsl|oklch|oklab|luma|hwb|lch|lab)a?\([^)]*[0-9]' page.typ src/design/page.typ src/design/page.css src/design/boids.js; then exit 1; fi
 
 echo "6. The phone number stays on paper."
-phone=$(perl -ne 'print $1 if /icon: "phone", text: "([^"]+)"/' cv.typ); [ -n "$phone" ]
+phone=$(sed -n 's/^#let phone = "\(.*\)"/\1/p' src/person.typ); [ -n "$phone" ]
 digits() { tr -dc 0-9; }
 if digits < "$out/page.html" | grep "$(echo "$phone" | digits | tail -c 7)" > /dev/null; then exit 1; fi
 echo "All hold."

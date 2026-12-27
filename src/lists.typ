@@ -1,13 +1,3 @@
-#let research = (
-  interests: (
-    "Reinforcement Learning",
-    "Embedded Systems",
-    "Type Theory",
-    "Metaheuristics",
-    "Control Systems"
-  ),
-)
-
 #let skills = (
   languages: (
     imperative: (

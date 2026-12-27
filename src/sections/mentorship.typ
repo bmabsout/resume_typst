@@ -1,3 +1,4 @@
+#import "../person.typ": f1tenth-team
 #import "publications.typ": labels_n_refs
 
 #let mentorship((section, entry, entry-heading, links, labeled)) = section("Mentorship",
@@ -8,7 +9,7 @@
         m:[Boston University],
         r:[2024]
       ),
-      [Mentored a team of 11 students (Koneshka Bandyopadhyay, Muhammad Aseef Imran, Shahnawaz Fakir, Georgina Focia, Ruihang Liu, Hyunjin Jung, Jiawei Sun, Patrick Kuzdzal, Yann Arif, Jiyayi Shen) in developing an autonomous racing platform. Led the development of simulation environments, classic control algorithms, computer vision systems, and hardware integration. The team successfully competed and won second place in an official F1Tenth competition. We developed novel approaches to autonomous racing including obstacle avoidance and path planning algorithms, as well as Gaussian-mixture-based control methods, and explored Gaussian-splatting-based localization.]
+      [Mentored a team of #f1tenth-team.size students (#f1tenth-team.names.join(", ")) in developing an autonomous racing platform. Led the development of simulation environments, classic control algorithms, computer vision systems, and hardware integration. The team successfully competed and won second place in an official F1Tenth competition. We developed novel approaches to autonomous racing including obstacle avoidance and path planning algorithms, as well as Gaussian-mixture-based control methods, and explored Gaussian-splatting-based localization.]
     ),
     unilcd: entry(
       entry-heading(

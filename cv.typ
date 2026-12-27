@@ -1,6 +1,6 @@
 // The CV on paper: every section, read by the paper's kit.
 #import "src/design/cv.typ": cv-style, cv-kit, cv-page
-#import "src/person.typ": name, location, contacts, written
+#import "src/person.typ": name, contacts-on-paper
 #import "src/sections.typ": *
 
 #let style = cv-style(owner: "Mabsout")
@@ -9,14 +9,7 @@
 #show: cv-page.with(style: style, title: name + " - Curriculum Vitae")
 
 #v(-2em)
-#(kit.header)(name, (kit.contact-box)((
-  (icon: "phone", text: "+1 (857) 939-8769"),
-  (icon: "location", text: location),
-  (icon: "email", text: written(contacts.university-email)),
-  (icon: "globe", text: written(contacts.website)),
-  (icon: "github", text: written(contacts.github)),
-  (icon: "scholar", text: written(contacts.scholar)),
-)))
+#(kit.header)(name, (kit.contact-box)(contacts-on-paper))
 #v(1em)
 
 #(kit.sections)(..(
