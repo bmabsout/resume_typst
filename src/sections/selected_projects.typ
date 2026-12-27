@@ -1,3 +1,5 @@
+#import "../person.typ": contacts, written
+
 #let selected_projects((section, entry, entry-heading, symbol, links, labeled, full-or-short)) = section("Selected projects",
   (
     survey: entry(
@@ -39,7 +41,7 @@
       full-or-short(
         [I created a programming languages focused blog exploring geometry, automatic differentiation, and dependently typed vector construction. The blog garnered #link("https://news.ycombinator.com/item?id=15769035")[interest] and was featured on #link("https://haskellweekly.news/issue/82.html")[Haskell Weekly]],
         [Programming languages blog exploring geometry, automatic differentiation, and dependently typed vector construction. Featured on Haskell Weekly.],
-      ) + links(labeled("blog", link("https://bmabsout.com/blog")[bmabsout.com/blog]))
+      ) + links(labeled("blog", written(contacts.blog)))
     )
   )
 )

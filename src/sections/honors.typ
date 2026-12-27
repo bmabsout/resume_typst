@@ -4,7 +4,7 @@
   (
     genzero: entry(
       entry-heading(
-        l:strong(genzero-award.honors),
+        l:strong(genzero-award),
         m:[GenZero Workshop - UAE],
         r:[2024]
       ),

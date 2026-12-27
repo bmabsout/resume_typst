@@ -17,8 +17,8 @@
         r: [2024]
       ),
       full-or-short(
-        [#emphasis[Selected proposal] and #emphasis(genzero-award.proposals) winner at the GenZero Workshop. I contributed to the development of the proposal and led the successful prototype demonstration, coordinating efforts between Ph.D. students at Boston University, Technical University of Munich, and University of Minho. The project proposes a framework that separates data ownership, processing, and usage concerns, demonstrated through ML workloads. We advanced to the final phase following the competitive selection process.],
-        [#emphasis[Selected proposal] and #emphasis(genzero-award.proposals) winner at the GenZero Workshop. Contributed to the proposal and led the prototype demonstration across Boston University, TU Munich, and University of Minho, for a framework separating data ownership, processing, and usage concerns.],
+        [#emphasis[Selected proposal] and #emphasis(genzero-award) winner at the GenZero Workshop. I contributed to the development of the proposal and led the successful prototype demonstration, coordinating efforts between Ph.D. students at Boston University, Technical University of Munich, and University of Minho. The project proposes a framework that separates data ownership, processing, and usage concerns, demonstrated through ML workloads. We advanced to the final phase following the competitive selection process.],
+        [#emphasis[Selected proposal] and #emphasis(genzero-award) winner at the GenZero Workshop. Contributed to the proposal and led the prototype demonstration across Boston University, TU Munich, and University of Minho, for a framework separating data ownership, processing, and usage concerns.],
       )
     ),
     ignition: entry(

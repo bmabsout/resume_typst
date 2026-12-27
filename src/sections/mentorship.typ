@@ -1,5 +1,9 @@
-#import "../person.typ": f1tenth-team
 #import "publications.typ": labels_n_refs
+
+#let f1tenth-team = (
+  size: 11,
+  names: ("Koneshka Bandyopadhyay", "Muhammad Aseef Imran", "Shahnawaz Fakir", "Georgina Focia", "Ruihang Liu", "Hyunjin Jung", "Jiawei Sun", "Patrick Kuzdzal", "Yann Arif", "Jiayi Shen"),
+)
 
 #let mentorship((section, entry, entry-heading, links, labeled, full-or-short)) = section("Mentorship",
   (
