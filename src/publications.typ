@@ -74,7 +74,7 @@
     ],
     venue: "ACC",
     year: 2026,
-    doi: link("https://css.paperplaza.net/conferences/conferences/ACC26/program/ACC26_ContentListWeb_1.html#wea15")[(Accepted into ACC 2026)],
+    doi: link("https://ieeexplore.ieee.org/document/11615408")[ieeexplore.ieee.org/document/11615408],
     extra_links: ()
   ),
   neoracer: (
