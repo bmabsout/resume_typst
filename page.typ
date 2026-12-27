@@ -8,6 +8,10 @@
 #let kit = brief(page-kit(style))
 #let run(..sections) = (kit.sections)(..sections.pos().map(section => section(kit)))
 
+// The photo and the icons are the site's: whoever builds the page says where they are.
+#let photo = sys.inputs.at("photo", default: none)
+#let favicons = sys.inputs.at("favicons", default: none)
+
 #show: web-page.with(
   style: style,
   title: name,
@@ -16,8 +20,11 @@
     name + ", Ph.D. " + upper(said.first()) + said.slice(1) + "."
   },
   head: {
-    html.link(rel: "icon", type: "image/png", sizes: ((32, 32),), href: "favicons/favicon-32x32.png")
-    html.link(rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Crimson+Pro:wght@600&family=Source+Sans+3:wght@600&display=swap")
+    html.link(rel: "stylesheet", href: "fonts/fonts.css")
+    if favicons != none {
+      html.link(rel: "icon", type: "image/png", sizes: ((32, 32),), href: favicons + "/favicon-32x32.png")
+      html.elem("link", attrs: (rel: "apple-touch-icon", href: favicons + "/apple-touch-icon.png"))
+    }
   },
 )
 
@@ -31,7 +38,7 @@
     (icon: "blog", text: named(contacts.blog)),
     (icon: "twitter", text: named(contacts.twitter)),
   )),
-  photo: "Bassel Mabsout.jpg",
+  photo: photo,
   tagline: [Ph.D. #html.span(class: "bar") #(kit.joined)(topics.page)],
 )
 

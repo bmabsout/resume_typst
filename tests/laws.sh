@@ -25,7 +25,7 @@ text() { perl -CSD -0777 -pe 's/<head>.*?<\/head>|<script.*?<\/script>//gs; s/<\
 pdftotext -raw "$out/paper.pdf" - | words > "$out/paper.words"
 text < "$out/both.html" | words > "$out/both.words"
 diff "$out/paper.words" "$out/both.words"
-"${html[@]}" page.typ "$out/page.html" 2>/dev/null
+"${html[@]}" --input photo=photo.jpg --input favicons=favicons page.typ "$out/page.html" 2>/dev/null
 perl -0777 -ne 'print "$& \@\@ " while /<(article|p|dl)\b.*?<\/\1>/gs' "$out/page.html" | text | words > "$out/shown.words"
 perl -CSD -0777 -e '
   my ($paper, $shown) = map { s/\s+/ /g; $_ } <>;
@@ -33,8 +33,8 @@ perl -CSD -0777 -e '
   for (split / ?\@\@ ?/, $shown) { index($paper, $_) >= 0 or die "not in the brief reading: $_\n"; $n += split " " }
   print "   the page shows $n words\n"' "$out/paper.words" "$out/shown.words"
 
-echo "4. The page is text with headings and links, and needs no script to read."
-perl -0777 -ne 's/<script.*?<\/script>//gs; printf "   headings: %d, links: %d, pictures: %d\n", scalar(() = /<h[1-6]/g), scalar(() = /<a href="[^"]+"/g), scalar(() = /<img/g); exit(/<h1>/ && !/<svg|<canvas/ ? 0 : 1)' "$out/page.html"
+echo "4. The page is text with headings and links, and needs no script to read and no other host."
+perl -0777 -ne 's/<script.*?<\/script>//gs; printf "   headings: %d, links: %d, pictures: %d\n", scalar(() = /<h[1-6]/g), scalar(() = /<a href="[^"]+"/g), scalar(() = /<img/g); exit(/<h1>/ && !/<svg|<canvas|<(link|img)[^>]*"https?:/ ? 0 : 1)' "$out/page.html"
 
 echo "5. No color is written by hand in the page's files."
 if grep -nE '#[0-9a-fA-F]{3,8}\b|(rgb|hsl|oklch|oklab|luma|hwb|lch|lab)a?\([^)]*[0-9]' page.typ src/design/page.typ src/design/page.css src/design/boids.js; then exit 1; fi

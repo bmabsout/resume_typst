@@ -98,11 +98,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792187624,
-        "narHash": "sha256-KQDwQDDlCt6c61PCtj3Nfs+akV2RQgcMh9Ecjo2sGM4=",
+        "lastModified": 1794056068,
+        "narHash": "sha256-B5noQAQnkKPByChexOopIu8NZlWNnEiZh9SEYKAhKPI=",
         "owner": "bmabsout",
         "repo": "typst-design",
-        "rev": "6d3db2f26ed22969152035532f08cd1210e840d8",
+        "rev": "8cfd4bb6324d101dc487a5396359741ba21d05d7",
         "type": "github"
       },
       "original": {
