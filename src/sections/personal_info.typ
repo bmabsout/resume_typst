@@ -1,18 +1,15 @@
-#import "../lib_cv.typ": *
-
-
-#let personal_info = cv_section_list("PERSONAL INFORMATION",
+#let personal_info((section, entry, entry-heading, diamond)) = section("Personal information",
   (
-    cv_entry(
-      entry_heading(
+    nationalities: entry(
+      entry-heading(
         l:[*Nationalities*],
         m:[],
         r:[]
       ),
       [Lebanese#diamond()Portuguese]
     ),
-    cv_entry(
-      entry_heading(
+    languages: entry(
+      entry-heading(
         l:[*Languages*],
         m:[],
         r:[]

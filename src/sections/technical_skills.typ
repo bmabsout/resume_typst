@@ -1,45 +1,10 @@
-#import "../lib_cv.typ": *
-#import "../lists.typ": skills
+#import "../lists.typ": skills, skills-in-short
 
-#let join_with_diamonds(items) = {
-  for i in range(items.len()) {
-    [#items.at(i)]
-    if i != items.len() - 1 [#diamond()]
-  }
-}
-
-#let format_subcategory((name, items)) = (
-  text(weight: "bold")[#smallcaps(name)],
-  join_with_diamonds(items)
-)
-
-#let format_category((title, items)) = {
-  cv_subsection((
-    title: title,
-    body: grid(
-      columns: (auto, 1fr),
-      gutter: 1em,
-      row-gutter: 0.5em,
-      ..items.pairs()
-        .map(format_subcategory)
-        .flatten()
-    )
+#let technical_skills_section((section, labeled-rows, full-or-short)) = {
+  let group(name, title) = labeled-rows(full-or-short(title, none), full-or-short(skills, skills-in-short).at(name).pairs())
+  section("Technical skills", (
+    languages: group("languages")[Programming Languages],
+    frameworks: group("frameworks")[Frameworks & Libraries],
+    tools: group("tools")[Tools],
   ))
 }
-
-#let technical_skills_section = cv_section_list("TECHNICAL SKILLS",
-  (
-    format_category((
-      [Programming Languages],
-      skills.languages
-    )),
-    format_category((
-      [Frameworks & Libraries],
-      skills.frameworks
-    )),
-    format_category((
-      [Tools],
-      skills.tools
-    ))
-  )
-)

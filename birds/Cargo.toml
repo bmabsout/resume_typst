@@ -1,0 +1,26 @@
+[package]
+name = "birds"
+description = "The flock behind the page: a machine on its own clock"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The same revision as the flake's `prosopon`, which builds this crate.
+clocked = { git = "https://github.com/fulfilium/prosopon", rev = "43446eb0412451343ac1ce8dbcaf3b823b790321" }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[profile.test]
+opt-level = 3
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+codegen-units = 1
+lto = true
+panic = "abort"

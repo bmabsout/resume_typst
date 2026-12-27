@@ -1,41 +1,50 @@
-#import "../lib_cv.typ": *
+#import "../person.typ": genzero-award
 
-#let honors = cv_section_list("HONORS",
+#let honors((section, entry, entry-heading, full-or-short)) = section("Honors",
   (
-    cv_entry(
-      entry_heading(
-        l:[*Best Demonstration Award*],
+    genzero: entry(
+      entry-heading(
+        l:strong(genzero-award),
         m:[GenZero Workshop - UAE],
         r:[2024]
       ),
-      [Awarded for outstanding presentation and demonstration of novel computation frameworks for data ownership and processing.]
+      full-or-short(
+        [Awarded for outstanding presentation and demonstration of novel computation frameworks for data ownership and processing.],
+        [],
+      )
     ),
-    cv_entry(
-      entry_heading(
+    f1tenth: entry(
+      entry-heading(
         l:[*Second Place*],
         m:[F1Tenth Autonomous Racing Competition - Boston University],
         r:[2024]
       ),
-      [Led the team to a second place finish, developing innovative approaches to autonomous racing including obstacle avoidance and Gaussian-based control methods.]
+      full-or-short(
+        [Led the team to a second place finish, developing innovative approaches to autonomous racing including obstacle avoidance and Gaussian-based control methods.],
+        [],
+      )
     ),
-    cv_entry(
-      entry_heading(
+    lcpc: entry(
+      entry-heading(
         l:[*Fourth Place*],
         m:[ACM LCPC],
         r:[2014]
       ),
-      [Achieved fourth place in the ACM Languages and Compilers for Parallel Computing competition.]
+      full-or-short(
+        [Achieved fourth place in the ACM Lebanese Collegiate Programming Contest.],
+        [Lebanese Collegiate Programming Contest],
+      )
     ),
-    cv_entry(
-      entry_heading(
+    aub-fair: entry(
+      entry-heading(
         l:[*First Place*],
         m:[AUB Science, Mathematics and Technology Fair],
         r:[2011]
       ),
       [Won first place in the Annual Science, Mathematics and Technology fair.]
     ),
-    cv_entry(
-      entry_heading(
+    mun: entry(
+      entry-heading(
         l:[*Model United Nations*],
         m:[MUN],
         r:[2010]

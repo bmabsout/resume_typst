@@ -1,13 +1,3 @@
-#let research = (
-  interests: (
-    "Reinforcement Learning",
-    "Embedded Systems",
-    "Type Theory",
-    "Metaheuristics",
-    "Control Systems"
-  ),
-)
-
 #let skills = (
   languages: (
     imperative: (
@@ -107,3 +97,16 @@
   )
 )
 
+// The skills that the short text names, under the same three groups.
+#let skills-in-short = (
+  languages: (
+    languages: ("Haskell", "Python", "Nix", "C", "Java", "TypeScript", "Rocq", "Lean"),
+  ),
+  frameworks: (
+    "ML/Robotics": ("NumPy", "JAX", "TensorFlow", "SciPy", "PyTorch", "PyBullet", "Gurobi"),
+    "Web/Mobile": ("React Native", "Firebase", "PostgreSQL"),
+  ),
+  tools: (
+    tools: ("Git", "Nix", "Docker", "GNU Utils", "Soldering"),
+  ),
+)

@@ -1,7 +1,3 @@
-#import "lib_cv.typ": *
-
-#set cite(style: "alphanumeric")
-
 #let publications = (
   quadrotor: (
     authors: "Mabsout B.* and Mysore S.* and Saenko K. and Mancuso R.",
@@ -34,7 +30,7 @@
   ),
   honey: (
     authors: "Mysore S. and Mabsout B. and Mancuso R. and Saenko K.",
-    title: "Honey. I Shrunk The Actor: A Case Study on Preserving Performance with Smaller Actors in Actor-Critic Reinforcement Learning",
+    title: "Honey, I Shrunk The Actor: A Case Study on Preserving Performance with Smaller Actors in Actor-Critic Reinforcement Learning",
     abstract: [
       Actors and critics in actor-critic reinforcement learning algorithms are functionally separate, yet they often use the same network architectures. This case study explores the performance impact of network sizes when considering actor and critic architectures independently. By relaxing the assumption of architectural symmetry, it is often possible for smaller actors to achieve comparable policy performance to their symmetric counterparts. Our experiments show up to 99% reduction in the number of network weights with an average reduction of 77 % over multiple actor-critic algorithms on 9 independent tasks. Given that reducing actor complexity results in a direct reduction of run-time inference cost, we believe configurations of actors and critics are aspects of actor-critic design that deserve to be considered independently, particularly in resource-constrained applications or when deploying multiple actors simultaneously.
     ],
@@ -50,7 +46,7 @@
     abstract: [
       We address the prevalent challenge of Algebraic Data Type duplication in compiler implementations, which results in increased effort, diminished functionality, and complications in synchronizing language constructs across the compiler. To investigate a novel design solution, we present Tree Shaping, a solution to the expression problem. We then implement an experimental compiler using Tree Shaping and examine its potential implications. This compiler processes programs written in PULER, an ML-based programming language that boasts distinct features such as unification rules for type mismatches. Contrary to traditional compilers that terminate and generate an error when encountering a type mismatch, PULER regards type mismatches as first-class citizens.
     ],
-    venue: "Masters Thesis, Boston University",
+    venue: "Master’s Thesis, Boston University",
     year: "2023",
     doi: link("https://hdl.handle.net/2144/49330")[hdl.handle.net/2144/49330],
     extra_links: (
