@@ -1,6 +1,6 @@
 #import "publications.typ": labels_n_refs
 
-#let press_releases((section, subsections-list, entry, entry-heading, heading-rows, cited, diamond)) = section("Media",
+#let press_releases((section, subsections-list, entry, entry-heading, heading-rows, cited, diamond, full-or-short)) = section("Media",
   (
     presentations: subsections-list(
       "Presentations",
@@ -95,12 +95,15 @@
             m: link("https://www.bu.edu/hic/centers-initiatives-labs/air/")["bu.edu/hic/centers-initiatives-labs/air"],
             r: [2021]
           ),
-          [Presented findings on reward design #labels_n_refs.quadrotor.ref and minimizing actuation #labels_n_refs.caps.ref for real world RL-based control]
+          full-or-short(
+            [Presented findings on reward design #labels_n_refs.quadrotor.ref and minimizing actuation #labels_n_refs.caps.ref for real world RL-based control],
+            [Presented findings on reward design and minimizing actuation for real world RL-based control],
+          )
         ),
         entry(
           entry-heading(
             l: [ICRA],
-            m: cited(labels_n_refs.caps.ref),
+            m: full-or-short(cited(labels_n_refs.caps.ref), none),
             r: [2021]
           ),
           [Presented my paper on regularizing action policies for smooth control]
@@ -108,7 +111,7 @@
         entry(
           entry-heading(
             l: [CoG],
-            m: cited(labels_n_refs.honey.ref),
+            m: full-or-short(cited(labels_n_refs.honey.ref), none),
             r: [2021]
           ),
           [Presented work on minimizing actor sizes for real-time control in actor-critic RL]

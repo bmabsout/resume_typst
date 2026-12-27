@@ -1,6 +1,6 @@
 #import "../person.typ": genzero-award
 
-#let honors((section, entry, entry-heading)) = section("Honors",
+#let honors((section, entry, entry-heading, full-or-short)) = section("Honors",
   (
     genzero: entry(
       entry-heading(
@@ -8,7 +8,10 @@
         m:[GenZero Workshop - UAE],
         r:[2024]
       ),
-      [Awarded for outstanding presentation and demonstration of novel computation frameworks for data ownership and processing.]
+      full-or-short(
+        [Awarded for outstanding presentation and demonstration of novel computation frameworks for data ownership and processing.],
+        [],
+      )
     ),
     f1tenth: entry(
       entry-heading(
@@ -16,7 +19,10 @@
         m:[F1Tenth Autonomous Racing Competition - Boston University],
         r:[2024]
       ),
-      [Led the team to a second place finish, developing innovative approaches to autonomous racing including obstacle avoidance and Gaussian-based control methods.]
+      full-or-short(
+        [Led the team to a second place finish, developing innovative approaches to autonomous racing including obstacle avoidance and Gaussian-based control methods.],
+        [],
+      )
     ),
     lcpc: entry(
       entry-heading(
@@ -24,7 +30,10 @@
         m:[ACM LCPC],
         r:[2014]
       ),
-      [Achieved fourth place in the ACM Languages and Compilers for Parallel Computing competition.]
+      full-or-short(
+        [Achieved fourth place in the ACM Languages and Compilers for Parallel Computing competition.],
+        [Languages and Compilers for Parallel Computing],
+      )
     ),
     aub-fair: entry(
       entry-heading(

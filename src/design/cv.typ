@@ -251,10 +251,8 @@
     let doi = publication.at("doi", default: none)
     let note = publication.at("note", default: none)
     let citations = publication.at("citations", default: 0)
-    grid(
-      columns: (auto, 1fr),
-      gutter: 1em,
-      [#label],
+    let numbered(body) = if label == none { body } else { grid(columns: (auto, 1fr), gutter: 1em, [#label], body) }
+    numbered(
       block(breakable: false, stack(
         spacing: style.spacing.paragraph,
         [
@@ -341,16 +339,20 @@
     ..rows.map(((l, m, r)) => ([*#l*], align(left, m), smallcaps(r))).flatten()
   )
 
-  /// A subsection of label and items rows, items joined by diamonds.
-  let labeled-rows(title, pairs) = subsection((
-    title: title,
-    body: grid(
+  /// Rows of a label and its items, joined by diamonds: a subsection when
+  /// they have a title.
+  let labeled-rows(title, pairs) = {
+    let rows = grid(
       columns: (auto, 1fr),
       gutter: 1em,
       row-gutter: 0.5em,
       ..pairs.map(((name, items)) => (text(weight: "bold", smallcaps(name)), joined(items))).flatten()
-    ),
-  ))
+    )
+    if title == none { rows } else { subsection((title: title, body: rows)) }
+  }
+
+  /// What a section says at length, and what it says in a few words.
+  let full-or-short(full, short) = full
 
   // The operations that a section is written against. `page-kit` has the same ones.
   (
@@ -379,6 +381,7 @@
     spread: spread,
     diamond: diamond,
     rule: rule,
+    full-or-short: full-or-short,
   )
 }
 

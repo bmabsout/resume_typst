@@ -71,10 +71,12 @@
   let entries(entries) = entries.join()
   let heading-rows(rows) = rows.map(row => entry(entry-heading(..row), none)).join()
 
-  let labeled-rows(title, pairs) = subsection((
-    title: title,
-    body: html.dl(pairs.map(((name, items)) => html.dt(name) + html.dd(joined(items))).join()),
-  ))
+  let labeled-rows(title, pairs) = {
+    let rows = html.dl(pairs.map(((name, items)) => html.dt(name) + html.dd(joined(items))).join())
+    if title == none { rows } else { subsection((title: title, body: rows)) }
+  }
+
+  let full-or-short(full, short) = full
 
   let whole(name) = name.replace(" ", "\u{a0}")
   let authors(names) = names.split(" and ").map(name => if style.owner != none and name.contains(style.owner) [*#whole(name)*] else { whole(name) }).join[, ]
@@ -82,7 +84,7 @@
   let publication-entry(publication, label) = html.article(class: "publication", {
     let (doi, note, citations, extra_links) = (doi: none, note: none, citations: 0, extra_links: ()) + publication
     html.header({
-      html.div(class: "by")[#html.span(class: "number", label) #authors(publication.authors)]
+      html.div(class: "by")[#if label != none [#html.span(class: "number", label) ]#authors(publication.authors)]
       html.div(class: "when")[#if citations != 0 [(citations: #citations) ]#publication.year]
     })
     heading(publication.title)
@@ -128,6 +130,7 @@
     spread: spread,
     diamond: diamond,
     rule: rule,
+    full-or-short: full-or-short,
   )
 }
 

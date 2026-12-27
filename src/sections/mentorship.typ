@@ -1,7 +1,7 @@
 #import "../person.typ": f1tenth-team
 #import "publications.typ": labels_n_refs
 
-#let mentorship((section, entry, entry-heading, links, labeled)) = section("Mentorship",
+#let mentorship((section, entry, entry-heading, links, labeled, full-or-short)) = section("Mentorship",
   (
     f1tenth: entry(
       entry-heading(
@@ -9,7 +9,10 @@
         m:[Boston University],
         r:[2024]
       ),
-      [Mentored a team of #f1tenth-team.size students (#f1tenth-team.names.join(", ")) in developing an autonomous racing platform. Led the development of simulation environments, classic control algorithms, computer vision systems, and hardware integration. The team successfully competed and won second place in an official F1Tenth competition. We developed novel approaches to autonomous racing including obstacle avoidance and path planning algorithms, as well as Gaussian-mixture-based control methods, and explored Gaussian-splatting-based localization.]
+      full-or-short(
+        [Mentored a team of #f1tenth-team.size students (#f1tenth-team.names.join(", ")) in developing an autonomous racing platform. Led the development of simulation environments, classic control algorithms, computer vision systems, and hardware integration. The team successfully competed and won second place in an official F1Tenth competition. We developed novel approaches to autonomous racing including obstacle avoidance and path planning algorithms, as well as Gaussian-mixture-based control methods, and explored Gaussian-splatting-based localization.],
+        [Mentored #f1tenth-team.size students in autonomous racing. Won second place in F1Tenth competition.],
+      )
     ),
     unilcd: entry(
       entry-heading(
@@ -17,11 +20,14 @@
         m:[Boston University],
         r:[2023]
       ),
-      [Mentored Kathakoli Sengupta and Sandesh Bharadwaj in developing UniLCD, a hybrid inference framework for local-cloud collaboration in mobile robotics. Guided the implementation of the complete control pipeline in CARLA simulator and guided the design of the reward structure for the reinforcement learning system following #labels_n_refs.quadrotor.ref, contributing to a 35% performance improvement over baselines. Their work was accepted at ECCV 2024. #links(
+      full-or-short(
+        [Mentored Kathakoli Sengupta and Sandesh Bharadwaj in developing UniLCD, a hybrid inference framework for local-cloud collaboration in mobile robotics. Guided the implementation of the complete control pipeline in CARLA simulator and guided the design of the reward structure for the reinforcement learning system following #labels_n_refs.quadrotor.ref, contributing to a 35% performance improvement over baselines. Their work was accepted at ECCV 2024. #links(
         labeled("paper", link("https://unilcd.github.io/")[UniLCD]),
         labeled("Kathakoli (web)", link("https://diasengupta.github.io/")[diasengupta.github.io]),
         labeled("Sandesh (linkedin)", link("https://www.linkedin.com/in/sandeshbharadwaj97/")[bharadwaj97])
-      )]
+      )],
+        [Mentored graduate students on hybrid local-cloud inference. Work accepted at ECCV 2024.],
+      )
     ),
     rise: entry(
       entry-heading(
@@ -29,7 +35,10 @@
         m:[Boston University],
         r:[2022]
       ),
-      [Mentored Abhinav Pomalapally in gradient-based optimization research, this work led to the population-based optimization paper. Provided recommendation letter leading to his admission to UC Berkeley. Led weekly reading groups on advanced topics in control theory and optimization. #links(labeled("linkedin", link("https://www.linkedin.com/in/apomalapally/")[apomalapally]))]
+      full-or-short(
+        [Mentored Abhinav Pomalapally in gradient-based optimization research, this work led to the population-based optimization paper. Provided recommendation letter leading to his admission to UC Berkeley. Led weekly reading groups on advanced topics in control theory and optimization. #links(labeled("linkedin", link("https://www.linkedin.com/in/apomalapally/")[apomalapally]))],
+        [Mentored undergraduate in gradient-based optimization research, leading to UC Berkeley admission.],
+      )
     ),
     keystone: entry(
       entry-heading(
@@ -45,7 +54,10 @@
         m:[Boston University],
         r:[2023]
       ),
-      [Supervised a team of 5 students in building a 3d printed quadrotor which uses a jetson for onboard processing for research purposes. The quadrotor successfully completed flight tests.]
+      full-or-short(
+        [Supervised a team of 5 students in building a 3d printed quadrotor which uses a jetson for onboard processing for research purposes. The quadrotor successfully completed flight tests.],
+        [Supervised 5 students building a 3D printed quadrotor with Jetson onboard processing.],
+      )
     ),
     zahera: entry(
       entry-heading(
