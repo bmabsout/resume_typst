@@ -1,153 +1,98 @@
-// RESUME: the one-page, two-column resume: a name beside a contact panel,
-// small-caps section titles over a hairline, dense entries.
+// RESUME: the CV's kit, set dense: a name beside a contact panel, two columns,
+// section titles over a hairline, and a publication in one run of text.
+//
+// `resume-kit(style)` is `cv-kit(style)` with the operations that look
+// different here, so every section reads as a resume too.
 
-#import "@local/typst-design:0.1.0": palette, as-text, faces, diamond as _diamond, fa
+#import "cv.typ": cv-style, cv-kit
+#import "@local/typst-design:0.1.0": palette, faces, fa
 
-#let resume-style(
-  primary: palette.primary,
-  shade: palette.mark-fill,
-  shade-line: palette.mark-line,
-  ink: palette.ink,
-  body: faces.garamond,
-  sans: faces.libertinus-sans,
-  icons: faces.icons,
-  size: 10pt,
-  owner: none,
-) = (
-  colors: (primary: primary, link: as-text(primary), shade: shade, shade-fg: as-text(primary), shade-line: shade-line, ink: ink),
-  fonts: (body: body, sans: sans, icons: icons),
-  size: size,
-  owner: owner,
-  text-styles: (
-    regular: (font: body, size: size, weight: "regular"),
-    bold: (font: body, weight: 700),
-    heading: (font: sans, size: size, weight: "regular"),
-    icon: (font: icons, size: 9pt, weight: "bold"),
-  ),
-)
+#let size = 10pt
 
-#let resume-kit(style) = {
-  let ts = style.text-styles
-  let bold(content) = text(..ts.bold)[#content]
-  let icon(name, color: style.colors.shade-fg) = text(..ts.icon, fill: color, fa.at(name))
-  let diamond = _diamond.with(fill: style.colors.shade, stroke: 0.1em + style.colors.shade-line)
-
-  let section-heading(title) = block[
-    #set text(..ts.heading)
-    #v(0.1em)
-    #text(style.colors.primary, smallcaps(title))
-    #v(-7pt)
-    #line(length: 100%, stroke: 0.7pt)
-    #v(0.2em)
-  ]
-
-  let contact-column(items) = grid(
-    columns: (1.6em, auto),
-    rows: (auto, auto, auto),
-    gutter: 0.4em,
-    ..items.map(item => (
-      align(center)[#icon(item.icon)],
-      [#text(fill: style.colors.shade-fg, size: style.size)[#item.text]],
-    )).flatten()
-  )
-
-  let contact-info-box(left-items, right-items) = rect(
-    width: 100%,
-    fill: style.colors.shade,
-    radius: 2pt,
-    inset: 8pt,
-    [
-      #grid(
-        columns: (1fr, 1fr),
-        gutter: 1em,
-        contact-column(left-items),
-        contact-column(right-items),
-      )
-    ],
-  )
-
-  let header-section(name, contact-info) = grid(
-    columns: (55%, 45%),
-    gutter: 1.2em,
-    align(left + bottom)[
-      #text(font: style.fonts.sans, size: 24pt)[#name]
-    ],
-    contact-info,
-  )
-
-  let entry(title, subtitle: none, date: none, description) = stack(
-    spacing: 0.5em,
-    {
-      grid(
-        columns: (1fr, auto),
-        [#bold(title) #if subtitle != none [ #h(0.5em) #emph[#subtitle]]],
-        [#text(size: 9pt)[#if date != none { date }]],
-      )
-    },
-    pad(left: 0.2cm, description),
-  )
-
-  let publication(authors, title, venue, year) = block(spacing: 0.65em)[
-    #(authors.split(" and ").map(name => if style.owner != none and name.contains(style.owner) { [#bold(name)] } else { [#name] }).join(", "))
-    . #title. #text(style: "italic")[#venue] #year
-  ]
-
-  let skill-group(categories, items) = {
-    let default-style = (size: 7pt, weight: "regular", font: style.fonts.body)
-    grid(
-      columns: (20%, 1fr),
-      gutter: 0.8em,
-      align(right)[
-        #stack(spacing: 0.25em, ..categories.map(cat => text(..default-style)[#smallcaps(cat)]))
-      ],
-      align(left)[
-        #text(size: 9pt)[
-          #items.split(", ").join(" • ")
-        ]
-      ],
-    )
-  }
-
-  let section-list(sections, spacing: 0.3em) = stack(
-    spacing: spacing,
-    ..sections.map(section => stack(spacing: 0.65em, section-heading(section.title), section.content)),
-  )
-
-  let education-entry(degree, date, institution) = block[
-    #grid(
-      columns: (1fr, auto),
-      [#bold(degree)],
-      [#text(size: 9pt)[#date]],
-    )
-    #pad(left: 0.3cm)[#institution]
-  ]
-
-  let mentorship-entry(title, description) = block[
-    #bold(title) #description
-  ]
-
-  (
-    style: style,
-    bold: bold,
-    icon: icon,
-    diamond: diamond,
-    section-heading: section-heading,
-    contact-column: contact-column,
-    contact-info-box: contact-info-box,
-    header-section: header-section,
-    entry: entry,
-    publication: publication,
-    skill-group: skill-group,
-    section-list: section-list,
-    education-entry: education-entry,
-    mentorship-entry: mentorship-entry,
+#let resume-style(owner: none) = {
+  let cv = cv-style(owner: owner)
+  cv + (
+    spacing: (section: 1.35em, element: 0.85em, paragraph: 0.5em),
+    insets: cv.insets + (inner: (left: 0.6em, top: 0.5em)),
+    subsection: cv.subsection + (font: faces.libertinus-sans, size: size),
+    entry: cv.entry + (size: size),
   )
 }
 
-/// The resume page: US letter, tight margins, 10pt body in near-black.
+/// Two runs beside each other, the first a little wider.
+#let columns(..runs) = grid(columns: (52fr, 48fr), gutter: 1.6em, ..runs)
+
+#let resume-kit(style) = {
+  let cv = cv-kit(style)
+  let sans = text.with(font: style.fonts.sans)
+
+  let sections(..sections) = sections.pos().join(v(style.spacing.section))
+  let section(title, entries, note: none) = {
+    let heading = {
+      sans(fill: style.colors.primary, upper(title))
+      v(0.3em)
+      line(length: 100%, stroke: 0.7pt)
+      v(0.6em)
+    }
+    // The title stays with the first entry.
+    let (first, ..rest) = entries.values()
+    (block(breakable: false, heading + first), ..rest).join(v(style.spacing.element))
+    note
+  }
+
+  let header(name, contact-info) = columns(align(bottom, sans(size: 24pt, name)), contact-info)
+  let contact-box(items) = block(
+    width: 100%, fill: style.colors.shade, radius: 2pt, inset: 8pt,
+    grid(
+      columns: (auto, 1fr, auto, auto), column-gutter: 0.6em, row-gutter: 0.6em, align: (center, left),
+      ..items.chunks(calc.quo(items.len(), 2)).map(half => half.map(item => (
+        text(font: style.fonts.icons, size: 9pt, weight: "bold", fill: style.colors.shade-fg, fa.at(item.icon)),
+        text(fill: style.colors.shade-fg, item.text),
+      ))).reduce((left, right) => left.zip(right)).flatten(),
+    ),
+  )
+
+  let entry-heading(l: none, m: none, r: none) = {
+    set par(leading: style.spacing.paragraph)
+    grid(columns: (1fr, auto), column-gutter: 0.8em, [*#l*#h(0.5em)#emph(m)], smallcaps(lower(r)))
+  }
+  let remark(mark, body) = v(style.spacing.element) + text(size: 0.8em, fill: palette.ink-muted)[#mark #body]
+  let links(..items) = [\ #text(size: 0.9em, items.pos().join((cv.diamond)()))]
+
+  /// Who, what, where and when, one after the other. The venue is the link.
+  let publication-entry(publication, label) = block({
+    let who = publication.authors.split(" and ").map(name => if name.contains(style.owner) [*#name*] else { name }).join(", ")
+    [#label #who #emph(publication.title). #link(publication.doi.dest, publication.venue), #publication.year]
+  })
+
+  let labeled-rows(title, pairs) = {
+    let rows = grid(
+      columns: (5.4em, 1fr), column-gutter: 0.8em, row-gutter: style.spacing.element,
+      ..pairs.map(((name, items)) => (align(right, text(size: 0.8em, smallcaps(lower(name)))), items.join([ • ]))).flatten(),
+    )
+    if title == none { rows } else { (cv.subsection)((title: title, body: rows)) }
+  }
+
+  cv + (
+    sections: sections,
+    section: section,
+    header: header,
+    contact-box: contact-box,
+    entry-heading: entry-heading,
+    remark: remark,
+    links: links,
+    publication-entry: publication-entry,
+    labeled-rows: labeled-rows,
+  )
+}
+
+/// The resume page: US letter, tight margins, body text in near-black.
 #let resume-page(body, style: resume-style(), title: none) = {
-  set document(title: title) if title != none
-  set page(margin: (x: 1.15cm, y: 0.5cm), paper: "us-letter")
-  set text(font: style.fonts.body, size: style.size, fill: style.colors.ink)
+  set document(title: title)
+  set page(margin: (x: 1.15cm, y: 0.9cm), paper: "us-letter")
+  set text(font: style.fonts.body, size: size, fill: palette.ink)
+  set par(leading: style.spacing.paragraph)
+  set block(spacing: 0em)
+  show link: it => text(fill: style.colors.link, it)
   body
 }

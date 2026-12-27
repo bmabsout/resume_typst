@@ -2,13 +2,18 @@
 // read by the kit that `--input kit=` names. A line before each says which it
 // is, so that laws.sh can compare the words on paper with the words on a page.
 #import "/src/design/cv.typ": cv-style, cv-kit
+#import "/src/design/resume.typ": resume-style, resume-kit
 #import "/src/design/page.typ": page-style, page-kit
 #import "/src/readings.typ": brief, select, only
 #import "/src/sections.typ"
 
-#let kits = (paper: cv-kit(cv-style(owner: "Mabsout")), page: page-kit(page-style(owner: "Mabsout")))
+#let kits = (
+  paper: cv-kit(cv-style(owner: "Mabsout")),
+  resume: resume-kit(resume-style(owner: "Mabsout")),
+  page: page-kit(page-style(owner: "Mabsout")),
+)
 #let sections = dictionary(sections)
-#assert.eq(kits.paper.keys(), kits.page.keys())
+#for kit in kits.values() { assert.eq(kit.keys(), kits.paper.keys()) }
 
 #let names-in(section, kit) = section(kit + (section: (title, entries, ..rest) => entries.keys()))
 #for (name, section) in sections {

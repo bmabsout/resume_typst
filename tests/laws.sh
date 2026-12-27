@@ -8,8 +8,8 @@ out=$(mktemp -d); trap 'rm -rf "$out"' EXIT
 export SOURCE_DATE_EPOCH=0
 html=(typst compile --root . --features html --format html)
 
-echo "1. Every section compiles under both kits, in full and in brief, and select and brief keep their laws."
-typst compile --root . --features html --input kit=paper tests/both.typ "$out/paper.pdf" 2>/dev/null
+echo "1. Every section compiles under every kit, in full and in brief, and select and brief keep their laws."
+for kit in resume paper; do typst compile --root . --features html --input kit=$kit tests/both.typ "$out/$kit.pdf" 2>/dev/null; done
 "${html[@]}" --input kit=page tests/both.typ "$out/both.html" 2>/dev/null
 
 echo "2. A name that does not exist stops the compile."
