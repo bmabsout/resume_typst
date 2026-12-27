@@ -68,7 +68,7 @@
   ),
   lyapunov_fpl: (
     authors: "Abdelgawad A. and Mabsout B. and Wang Z. and Mancuso R. and Andersson S. B. and Tron R.",
-    title: [Accelerating Lyapunov-Stable Neural Control Using Fulfillment Priority Logic],
+    title: [Accelerating Lyapunov-Stable Neural Control using Fulfillment Priority Logic],
     abstract: [
       We present a two-stage approach for learning stability-certified neural controllers that achieves a reduction of up to ~95% in training time compared to the state-of-the-art baseline, which introduced monotonic neural Lyapunov architectures. Our method combines monotonic neural Lyapunov functions with fulfillment priority logic (FPL) to efficiently initialize controllers before formal verification. Traditional approaches for jointly learning controllers and neural Lyapunov functions require computationally expensive mixed-integer linear programming (MILP) or satisfiability modulo theory (SMT) solvers at each training iteration, often taking several hours to converge. We address this bottleneck by leveraging FPL to perform early joint initialization of the controller and Lyapunov networks.
     ],
