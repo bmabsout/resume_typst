@@ -52,6 +52,9 @@
           face "Crimson Pro" 600 normal ${pkgs.crimson-pro}/share/fonts/opentype/CrimsonPro-SemiBold.otf
         '';
 
+        # The machine of the flock behind the page.
+        birds = prosopon.lib.${system}.bareWasmOf { crate = "birds"; src = ./birds; };
+
         # The web page as a directory to serve. The photo and the icons are not in
         # this repository, so a site gives its own, and without them the page has none:
         #   page.override { photo = "${self}/me.jpg"; favicons = "${self}/favicons"; }
@@ -61,6 +64,7 @@
         } ''
           mkdir $out
           cp -r ${pageFonts} $out/fonts
+          cp ${birds}/web/birds.wasm $out
           ${pkgs.lib.optionalString (photo != null) ''cp "${photo}" $out/photo.jpg''}
           ${pkgs.lib.optionalString (favicons != null) ''cp -r "${favicons}" $out/favicons''}
           typst compile --features html --format html \
@@ -68,7 +72,7 @@
             ${pkgs.lib.optionalString (favicons != null) "--input favicons=favicons"} \
             ${./.}/page.typ $out/index.html
           # Every file that the page names is here.
-          grep -oE '(src|href)="[^":#/][^":#]*"' $out/index.html | cut -d'"' -f2 | while read -r file; do
+          grep -oE '(src=|href=|fetch\()"[^":#/][^":#]*"' $out/index.html | cut -d'"' -f2 | while read -r file; do
             [ -e "$out/$file" ] || { echo "the page names $file, which is missing"; exit 1; }
           done
         '';

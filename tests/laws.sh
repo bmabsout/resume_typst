@@ -34,10 +34,10 @@ perl -CSD -0777 -e '
   print "   the page shows $n words\n"' "$out/paper.words" "$out/shown.words"
 
 echo "4. The page is text with headings and links, and needs no script to read and no other host."
-perl -0777 -ne 's/<script.*?<\/script>//gs; printf "   headings: %d, links: %d, pictures: %d\n", scalar(() = /<h[1-6]/g), scalar(() = /<a href="[^"]+"/g), scalar(() = /<img/g); exit(/<h1>/ && !/<svg|<canvas|<(link|img)[^>]*"https?:/ ? 0 : 1)' "$out/page.html"
+perl -0777 -ne 's/<script.*?<\/script>/$& =~ m{https?:} ? die "the script names a host\n" : ""/gse; printf "   headings: %d, links: %d, pictures: %d\n", scalar(() = /<h[1-6]/g), scalar(() = /<a href="[^"]+"/g), scalar(() = /<img/g); exit(/<h1>/ && !/<svg|<canvas|<(link|img)[^>]*"https?:/ ? 0 : 1)' "$out/page.html"
 
 echo "5. No color is written by hand in the page's files."
-if grep -nE '#[0-9a-fA-F]{3,8}\b|(rgb|hsl|oklch|oklab|luma|hwb|lch|lab)a?\([^)]*[0-9]' page.typ src/design/page.typ src/design/page.css src/design/boids.js; then exit 1; fi
+if grep -nE '#[0-9a-fA-F]{3,8}\b|(rgb|hsl|oklch|oklab|luma|hwb|lch|lab)a?\([^)]*[0-9]' page.typ src/design/page.typ src/design/page.css src/design/birds.js; then exit 1; fi
 
 echo "6. The phone number stays on paper."
 phone=$(sed -n 's/^#let phone = "\(.*\)"/\1/p' src/person.typ); [ -n "$phone" ]

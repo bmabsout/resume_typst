@@ -149,5 +149,5 @@
     head
     html.style(":root { " + variables + " }\n" + read("page.css"))
   })
-  html.body(body + html.script(type: "module", read("boids.js")))
+  html.body(body + html.script(type: "module", read("birds.js")))
 })
