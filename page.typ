@@ -57,5 +57,6 @@
     technical_skills_section,
     only(honors, "genzero", "f1tenth", "lcpc"),
     academic_services,
+    personal_info,
   ),
 )
